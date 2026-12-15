@@ -1,4 +1,5 @@
 import {test, expect} from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 
 const sauceUser = process.env.SAUCE_USER;
 const saucePassword = process.env.SAUCE_PASSWORD;
@@ -22,7 +23,6 @@ test.describe('Login', () => {
     test('Mostra erro para usuário bloqueado', async ({ page }) => {
         const loginPage = new LoginPage(page);
         await loginPage.entrar('locked_out_user', saucePassword);
-        await expect(login.erro).tocontainText('locked out');
-
+        await expect(loginPage.mensagemErro).toContainText('locked out');
     });
 });
