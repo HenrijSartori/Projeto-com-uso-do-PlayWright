@@ -23,7 +23,7 @@ test('mostra erro para usuário bloqueado', async ({ page }) => {
     await page.getByTestId('password').fill(process.env.SAUCE_PASSWORD);
     await page.getByTestId('login-button').click();
 
-    await expect(page.getByRole('alert')).toContainText('user has been locked out');
+    await expect(page.getByTestId('error')).toContainText('user has been locked out');
 });
 
 test('mostra erro para usuário inexistente', async ({ page }) => {
@@ -32,5 +32,5 @@ test('mostra erro para usuário inexistente', async ({ page }) => {
     await page.getByTestId('password').fill(process.env.SAUCE_PASSWORD);
     await page.getByTestId('login-button').click();
 
-    await expect(page.getByRole('alert')).toContainText('do not match any user');
+    await expect(page.getByTestId('error')).toContainText('do not match any user');
 });

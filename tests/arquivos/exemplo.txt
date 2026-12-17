@@ -1,0 +1,1 @@
+Texto criado para teste com manipulação de arquivos e textos
